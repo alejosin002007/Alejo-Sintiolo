@@ -1,3 +1,6 @@
+#ALEJO SINTIOLO ENRIQUE
+#DNI: 47551893
+#LEGAJO:027752/1
 #Dependencias:
 #La unica dependencia que se utilizo fue la de jupyter notebook, la version instalada fue escrita en el archivo requirements.txt
 
