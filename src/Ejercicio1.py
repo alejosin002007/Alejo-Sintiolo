@@ -20,18 +20,20 @@ If the implementation is hard to explain, it's a bad idea.
 If the implementation is easy to explain, it may be a good
 idea.
 Namespaces are one honking great idea -- let's do more of
-those!"""
-elem=""
-cantL=text.count(".")
-cantP=len(text.split())
-lista = text.split(".")
-prom = cantP/cantL
-print("Total de líneas: ",cantL)
-print("Total de palabras: ",cantP)
-print("Promedio de palabras por línea: ",prom)
-cant=0
-for i in lista:
-    if(len(i.split())>prom):
-        print(lista[cant]," (",len(i.split())," palabras)")
-    cant += 1
-   
+those!."""
+def ejercicio_1():
+    elem=""
+    cantL=text.count(".") #CUENTO LA CANTIDAD DE LINEAS SEPARADAS POR PUNTOS
+    cantP=len(text.split())#PALABRAS 
+    lista = text.split(".")
+    prom = cantP/cantL
+    print("Total de líneas: ",cantL)
+    print("Total de palabras: ",cantP)
+    print("Promedio de palabras por línea: ",round(prom,2))
+    cant=0
+    for i in lista:
+        if len(i.split())>prom:#CALCULO LA CANTIDAD DE LINEAS QUE SUPERAN EL PROMEDIO
+            print(lista[cant]," (",len(i.split())," palabras)")#IMPRIMO 
+        cant += 1
+    
+    #HAGO EL LEN(I.SPLIT()) PORQUE SINO CUENTA TODAS LAS LETRAS Y NO LAS PALABRAS
