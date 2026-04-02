@@ -88,8 +88,7 @@ def ejercicio_10():
     for i in range(0,tam):
         max  = -1#MAX GUARDA EL MAXIMO PUNTAJE
         dic = rounds[i]["scores"]#ACCEDO AL DICCIONARIO DENTRO DE SCORES
-        lista = dic.keys()#personas
-        for j in lista: #RECORRO TODAS LAS PERSONAS Y SUMO SUS PUNATJES 
+        for j in lista2: #RECORRO TODAS LAS PERSONAS Y SUMO SUS PUNATJES 
             res = dic[j].get("judge_1") + 0 + dic[j].get("judge_2")+dic[j].get("judge_3")
             dicPar[j]["Puntaje"] +=  res 
             dicPar[j]["Promedio"] +=  res 
@@ -119,3 +118,4 @@ def ejercicio_10():
             print(per,"",dicPar[per]["Puntaje"]," ",dicPar[per]["Rondas Ganadas"]," ",dicPar[per]["Mejor Ronda"]," ",dicPar[per]["Promedio"]/(i+1))
         print("--------------------------------------------------------------")
 
+ejercicio_10()
