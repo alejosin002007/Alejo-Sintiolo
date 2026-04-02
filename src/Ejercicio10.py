@@ -83,26 +83,24 @@ def ejercicio_10():
             "Camila" : {"Puntaje": 0, "Rondas Ganadas":0,"Mejor Ronda":0 ,"Promedio": 0},
             "Santiago" : {"Puntaje": 0, "Rondas Ganadas":0,"Mejor Ronda":0 ,"Promedio": 0},
     }
-    cant = 0
     lista2 = dicPar.keys()
     tam = len(rounds)
     for i in range(0,tam):
-        max  = -1
-        dic = rounds[i]["scores"]
+        max  = -1#MAX GUARDA EL MAXIMO PUNTAJE
+        dic = rounds[i]["scores"]#ACCEDO AL DICCIONARIO DENTRO DE SCORES
         lista = dic.keys()#personas
-        for j in lista:
+        for j in lista: #RECORRO TODAS LAS PERSONAS Y SUMO SUS PUNATJES 
             res = dic[j].get("judge_1") + 0 + dic[j].get("judge_2")+dic[j].get("judge_3")
-            dicPar[j]["Puntaje"] +=  res
-            dicPar[j]["Promedio"] +=  res
-            if(dicPar[j]["Mejor Ronda"]<res):
-                dicPar[j]["Mejor Ronda"] = res
-            if(res>max):
+            dicPar[j]["Puntaje"] +=  res 
+            dicPar[j]["Promedio"] +=  res 
+            if dicPar[j]["Mejor Ronda"]<res:#CALCULO SI ESTA RONDA FUE MEJOR QUE ALGUNA ANTEIOR
+                dicPar[j]["Mejor Ronda"] = res 
+            if res>max:# ACA CALCULO LA PERSONA QUE SACO MAYOR PUNTAJE 
                 max = res
                 persona = j  
         dicPar[persona]["Rondas Ganadas"] += 1
-        print("Ronda ",i," - ",rounds[i].get("theme"),":")
+        print("Ronda ",i+1," - ",rounds[i].get("theme"),":")
         print("Ganador:" ,persona ," (",max," pts)")
-        cant += 1
         if i+1==tam:
             print("Tabla de posiciones Final: ")
         else:
@@ -110,16 +108,14 @@ def ejercicio_10():
         print("Cocinero Puntaje RondasGanadas MejorRonda Promedio")
         print("--------------------------------------------------------------")
         tam = len(lista2)
-        lista3 = []
+        lista3 = []#CREO ESTA LISTA PARA QUE NO TOME SIMEPRE EL MAXIMO QUE PUNTEO
         for k in lista2:
-            max = -1
+            max = -1#VAR PARA IR VIENDO QUIEN FUE EL MAXIMO ENTRE LOS RESTANTES 
             for j in lista2:
-                if(dicPar[j]["Puntaje"]>max)and(not dicPar[j] in lista3):
+                if(dicPar[j]["Puntaje"]>max)and(not dicPar[j] in lista3):#
                     max = dicPar[j]["Puntaje"]
                     per = j
-            lista3.append(dicPar[per])
-            print(per,"",dicPar[per]["Puntaje"]," ",dicPar[per]["Rondas Ganadas"]," ",dicPar[per]["Mejor Ronda"]," ",dicPar[per]["Promedio"]/cant)
+            lista3.append(dicPar[per])#AGREGO AL MAXIMO DE ESTA PASADA
+            print(per,"",dicPar[per]["Puntaje"]," ",dicPar[per]["Rondas Ganadas"]," ",dicPar[per]["Mejor Ronda"]," ",dicPar[per]["Promedio"]/(i+1))
         print("--------------------------------------------------------------")
 
-
-print(ejercicio_10())
